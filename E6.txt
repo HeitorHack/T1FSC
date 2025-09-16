@@ -1,0 +1,29 @@
+main
+    add v1,zr,0x80      ; início da área
+    add v2,zr,0x91      ; fim exclusivo
+    add v3,zr,1         ; valor inicial
+
+preenche
+    stb v3,v1,0         ; escreve valor
+    add v1,v1,1         ; próximo endereço
+    add v3,v3,1         ; incrementa número
+    bne v1,v2,preenche  ; até o limite
+
+    add v4,zr,0x80      ; ponteiro da esquerda
+    add v5,zr,0x90      ; ponteiro da direita
+
+troca
+    bge v4,v5,fim       ; para quando cruzar
+
+    lbu v6,v4,0         ; lê esquerda
+    lbu v7,v5,0         ; lê direita
+
+    stb v7,v4,0         ; troca
+    stb v6,v5,0
+
+    add v4,v4,1         ; avança esquerda
+    sub v5,v5,1         ; recua direita
+    beq zr,zr,troca
+
+fim
+    hlt

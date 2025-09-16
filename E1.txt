@@ -1,0 +1,16 @@
+main
+    ldw v0,zr,N        
+    add v1,zr,0x20     ; posição inicial na memória
+    add v2,zr,1        ; primeiro ímpar
+
+loop
+    stw v2,v1,0        ; grava o valor atual
+    add v2,v2,2        ; calcula próximo ímpar
+    add v1,v1,2        
+    sub v0,v0,1        
+    bne v0,zr,loop     ; continua até zerar
+
+    hlt                
+
+N
+    5

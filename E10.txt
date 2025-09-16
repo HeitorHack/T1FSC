@@ -1,0 +1,77 @@
+; Conta quantidade de vogais (maiúsculas e minúsculas)
+; Resultado salvo em posições distintas na memória
+
+start:
+    ldw r1,zr,0x58       ; quantidade de caracteres
+    add r2,zr,0x70       ; ponteiro para início da string
+    sub r3,r3            ; conta A/a
+    sub r4,r4            ; conta E/e
+    sub r5,r5            ; conta I/i
+    sub r6,r6            ; conta O/o
+    sub r7,r7            ; conta U/u
+
+scan:
+    beq r1,zr,finish     ; se terminou, pula para saída
+    ldb r8,r2,0          ; lê caractere
+    add r2,r2,1
+    sub r1,r1,1
+
+    ; verifica A/a
+    add r9,zr,65
+    beq r8,r9,incA
+    add r9,zr,97
+    beq r8,r9,incA
+
+    ; verifica E/e
+    add r9,zr,69
+    beq r8,r9,incE
+    add r9,zr,101
+    beq r8,r9,incE
+
+    ; verifica I/i
+    add r9,zr,73
+    beq r8,r9,incI
+    add r9,zr,105
+    beq r8,r9,incI
+
+    ; verifica O/o
+    add r9,zr,79
+    beq r8,r9,incO
+    add r9,zr,111
+    beq r8,r9,incO
+
+    ; verifica U/u
+    add r9,zr,85
+    beq r8,r9,incU
+    add r9,zr,117
+    beq r8,r9,incU
+
+    beq zr,zr,scan
+
+incA:
+    add r3,r3,1
+    beq zr,zr,scan
+
+incE:
+    add r4,r4,1
+    beq zr,zr,scan
+
+incI:
+    add r5,r5,1
+    beq zr,zr,scan
+
+incO:
+    add r6,r6,1
+    beq zr,zr,scan
+
+incU:
+    add r7,r7,1
+    beq zr,zr,scan
+
+finish:
+    stw r3,zr,0x90       ; total A
+    stw r4,zr,0x92       ; total E
+    stw r5,zr,0x94       ; total I
+    stw r6,zr,0x96       ; total O
+    stw r7,zr,0x98       ; total U
+    hlt

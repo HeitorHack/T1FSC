@@ -1,0 +1,28 @@
+main
+    add v1,zr,0x60      ; início da área de entrada
+    add v2,zr,0x66      ; fim da área (5 números)
+
+entrada
+    ldw v3,zr,0xF010    ; lê do teclado
+    stw v3,v1,0         ; armazena número
+    add v1,v1,2         ; avança posição
+    bne v1,v2,entrada   ; repete até preencher
+
+    add v4,zr,0x60      ; origem
+    add v5,zr,0x120     ; destino
+    add v6,zr,0x66      ; limite de leitura
+
+processa
+    ldw v7,v4,0         ; pega valor
+
+    and v8,v7,1         ; testa último bit
+    bne v8,zr,continua  ; se ímpar, não altera
+    add v7,v7,1         ; se par, soma +1
+
+continua
+    stw v7,v5,0         ; grava resultado
+    add v4,v4,2         ; próximo da origem
+    add v5,v5,2         ; próximo do destino
+    bne v4,v6,processa  ; até consumir tudo
+
+    hlt

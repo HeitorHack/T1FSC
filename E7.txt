@@ -1,0 +1,56 @@
+main
+    ; lê dimensões da matriz
+    ldw v1,zr,0xf010     
+    stw v1,zr,0x0060     ; linhas
+    ldw v2,zr,0xf010
+    stw v2,zr,0x0062     ; colunas
+
+    add r1,zr,0x0064     ; início da matriz
+    add r2,zr,1          ; valor inicial
+    sub r3,r3            ; contador linha = 0
+
+linha
+    beq r3,v1,matriz_ok  ; acabou linhas
+    sub r4,r4            ; contador coluna = 0
+coluna
+    beq r4,v2,prox_linha ; acabou colunas
+    stw r2,r1,0          ; escreve valor
+    add r1,r1,2
+    add r2,r2,1
+    add r4,r4,1
+    beq zr,zr,coluna
+prox_linha
+    add r3,r3,1
+    beq zr,zr,linha
+
+matriz_ok
+    ; pega dimensões salvas
+    ldw v1,zr,0x0060
+    ldw v2,zr,0x0062
+    add v5,zr,0x0120     ; destino da diagonal
+    add v6,zr,0x0064     ; origem matriz
+
+    ; decide menor entre linhas e colunas
+    sub v7,v7
+    add v7,v1
+    tlt v2,v1
+    beq v2,zr,skip
+    sub v7,v7
+    add v7,v2
+skip
+
+    ; deslocamento entre elementos da diagonal
+    add v4,v2,1
+    lsl v4,v4,1
+
+diag
+    beq v7,zr,fim
+    ldw r7,v6,0
+    stw r7,v5,0
+    add v6,v6,v4
+    add v5,v5,2
+    sub v7,v7,1
+    bne v7,zr,diag
+
+fim
+    hlt

@@ -1,0 +1,21 @@
+main
+    sub v1,v1,v1        ; inicializa maior = 0
+    add v2,zr,0x50      ; endereço inicial (mudado p/ 0x50)
+    add v3,zr,0x90      ; limite final exclusivo
+
+scan
+    ldw v4,v2,0         ; carrega valor atual
+
+    tlt v5,v4,0         ; testa se valor > 0
+    beq v5,zr,next      ; se não for positivo, ignora
+
+    tlt v6,v1,v4        ; compara atual com o maior
+    beq v6,zr,next      ; se não é maior, pula
+    add v1,zr,v4        ; atualiza maior
+
+next
+    add v2,v2,2         ; próximo endereço
+    bne v2,v3,scan      ; repete até o fim
+
+    stw v1,zr,0x100     ; grava o maior em 0x100
+    hlt

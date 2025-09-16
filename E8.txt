@@ -1,0 +1,16 @@
+main
+    add r2,zr,msg        ; r2 aponta p/ o início da string
+
+ciclo
+    ldb r3,r2,0          ; lê caractere atual
+    beq r3,zr,fim        ; se for 0, acaba
+    stw r3,zr,0xf006     ; envia caractere p/ saída
+    add r2,r2,1          ; próximo caractere
+    beq zr,zr,ciclo      ; repete
+
+fim
+    hlt                  ; fim do programa
+
+; string encerrada com 0
+msg
+    "POLESCOLDS"

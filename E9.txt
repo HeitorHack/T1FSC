@@ -1,0 +1,35 @@
+; Verificação de Palíndromo
+; Entrada: tamanho da palavra em 0x60, caracteres a partir de 0x70
+; Saída: escreve 'S' se for palíndromo, 'N' caso contrário
+
+inicio:
+    ldw r1,zr,0x60       ; pega quantidade de letras
+    beq r1,zr,nao        ; se vazio, não é
+    add r2,zr,0x70       ; ponteiro esquerda
+    add r3,zr,0x70       ; ponteiro direita base
+    sub r1,r1,1          ; desconta 1 pra índice final
+
+avanca_dir:
+    beq r1,zr,checa      ; se chegou, começa a comparar
+    add r3,r3,1          ; direita++
+    sub r1,r1,1          ; reduz contador
+    beq zr,zr,avanca_dir
+
+checa:
+    bge r2,r3,sim        ; se cruzaram, é palíndromo
+    ldb r4,r2            ; pega char da esquerda
+    ldb r5,r3            ; pega char da direita
+    bne r4,r5,nao        ; se diferentes -> não
+    add r2,r2,1          ; anda esquerda
+    sub r3,r3,1          ; anda direita
+    beq zr,zr,checa
+
+sim:
+    add r6,zr,83         ; código ASCII 'S'
+    stw r6,zr,0xf006     ; mostra
+    hlt
+
+nao:
+    add r7,zr,78         ; código ASCII 'N'
+    stw r7,zr,0xf006     ; mostra
+    hlt

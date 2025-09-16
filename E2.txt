@@ -1,0 +1,21 @@
+main
+    ldw v0,zr,N         ; quantidade de termos
+    add v1,zr,0x40      ; endereço inicial (mudado de 0x30 p/ 0x40)
+    add v4,zr,0         ; primeiro valor da sequência (a = 0)
+    add v5,zr,1         ; segundo valor (b = 1)
+
+loop
+    stw v4,v1,0         ; guarda o termo atual
+    add v1,v1,2         ; avança para o próximo espaço
+    sub v0,v0,1         ; reduz contador
+
+    add v6,v4,v5        ; soma a+b → próximo termo
+    add v4,zr,v5        ; atualiza a ← b
+    add v5,zr,v6        ; atualiza b ← soma
+
+    bne v0,zr,loop      ; continua até acabar
+
+    hlt
+
+N
+    7                   ; exemplo: gera 7 termos

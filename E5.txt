@@ -1,0 +1,43 @@
+main
+    add v1,zr,0x70       ; início da memória
+    add v2,zr,3          ; vamos ler 3 números
+
+leitura
+    ldw v3,zr,0xF010     ; entrada teclado
+    stw v3,v1,0
+    add v1,v1,2
+    sub v2,v2,1
+    bne v2,zr,leitura
+
+    add v4,zr,0x70       ; i = base
+    add v6,zr,0x76       ; limite
+    add v7,zr,10         ; alvo = 10
+
+loop_i
+    beq v4,v6,fim        ; encerra se passou limite
+
+    add v5,v4,2          ; j começa logo depois
+
+loop_j
+    beq v5,v6,proximo_i  ; se j no limite, troca i
+
+    ldw v8,v4,0          ; pega valor i
+    ldw v9,v5,0          ; pega valor j
+    add v10,v8,v9        ; soma
+
+    beq v10,v7,encontrado
+
+    add v5,v5,2
+    beq zr,zr,loop_j
+
+proximo_i
+    add v4,v4,2
+    beq zr,zr,loop_i
+
+encontrado
+    stw v4,zr,0xA0       ; salva posição i
+    stw v5,zr,0xA2       ; salva posição j
+    hlt
+
+fim
+    hlt
